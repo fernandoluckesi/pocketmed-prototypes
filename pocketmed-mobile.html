@@ -1,0 +1,3299 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920" />
+    <title>PocketMed — Design Mobile</title>
+    <script
+      src="https://mcp.figma.com/mcp/html-to-design/capture.js"
+      async
+    ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          sans-serif;
+        background: #c9d4e0;
+        padding: 48px;
+        min-width: 1920px;
+      }
+
+      /* ── CANVAS ── */
+      .canvas-title {
+        font-size: 32px;
+        font-weight: 800;
+        color: #1a1a2e;
+        margin-bottom: 6px;
+        letter-spacing: -0.8px;
+      }
+      .canvas-sub {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 56px;
+      }
+      .section-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: #7a8898;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        margin-top: 56px;
+      }
+      .screens-row {
+        display: flex;
+        gap: 36px;
+        flex-wrap: nowrap;
+        margin-bottom: 0;
+      }
+      .screen-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+      .screen-name {
+        font-size: 11px;
+        font-weight: 600;
+        color: #555;
+        background: #fff;
+        border-radius: 8px;
+        padding: 4px 12px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      /* ── PHONE FRAME 390×844 ── */
+      .phone {
+        width: 390px;
+        height: 844px;
+        border-radius: 44px;
+        background: #fff;
+        overflow: hidden;
+        box-shadow:
+          0 32px 96px rgba(0, 0, 0, 0.22),
+          0 0 0 9px #1a1a2e,
+          0 0 0 11px #2a2a3e;
+        flex-shrink: 0;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ── STATUS BAR ── */
+      .status-bar {
+        height: 52px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 0 28px 10px;
+        flex-shrink: 0;
+      }
+      .status-bar.blue {
+        background: #1565c0;
+      }
+      .status-bar.white {
+        background: #fff;
+      }
+      .status-bar.dark {
+        background: #0d47a1;
+      }
+      .status-bar.transparent-over-blue {
+        background: #1565c0;
+      }
+      .status-bar.light {
+        background: #f8fafd;
+      }
+      .s-time {
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .s-time.light {
+        color: #fff;
+      }
+      .s-time.dark {
+        color: #1a1a2e;
+      }
+      .s-icons {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .s-bar {
+        width: 3px;
+        border-radius: 1px;
+        background: currentColor;
+      }
+      .s-bar.light {
+        color: #fff;
+      }
+      .s-bar.dark {
+        color: #1a1a2e;
+      }
+
+      /* ── TOP HEADER ── */
+      .app-header {
+        padding: 12px 20px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+      .app-header.blue {
+        background: #1565c0;
+      }
+      .app-header.white {
+        background: #fff;
+        border-bottom: 1.5px solid #e8eef5;
+      }
+      .header-title {
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .header-title.light {
+        color: #fff;
+      }
+      .header-title.dark {
+        color: #1a1a2e;
+      }
+      .hdr-action {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .hdr-action.on-blue {
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .hdr-action.on-white {
+        background: #f0f4f8;
+      }
+
+      /* ── CONTEXT SWITCHER ── */
+      .ctx-bar {
+        padding: 9px 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+        border-bottom: 1px solid;
+      }
+      .ctx-bar.main {
+        background: #ebf3fd;
+        border-color: #c8dff5;
+      }
+      .ctx-bar.dep {
+        background: #f5ebf9;
+        border-color: #d9b8e8;
+      }
+      .ctx-dot {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .ctx-dot.main {
+        background: #1565c0;
+        color: #fff;
+      }
+      .ctx-dot.dep {
+        background: #7b1fa2;
+        color: #fff;
+      }
+      .ctx-info {
+        flex: 1;
+      }
+      .ctx-name {
+        font-size: 12px;
+        font-weight: 700;
+        color: #1a1a2e;
+      }
+      .ctx-role {
+        font-size: 10px;
+        color: #888;
+        font-weight: 500;
+      }
+      .ctx-btn {
+        font-size: 10px;
+        font-weight: 700;
+        border-radius: 20px;
+        padding: 4px 10px;
+        cursor: pointer;
+      }
+      .ctx-btn.main {
+        background: rgba(21, 101, 192, 0.12);
+        color: #1565c0;
+      }
+      .ctx-btn.dep {
+        background: rgba(123, 31, 162, 0.12);
+        color: #7b1fa2;
+      }
+
+      /* ── TABS ── */
+      .tabs {
+        display: flex;
+        background: #fff;
+        border-bottom: 1.5px solid #e8eef5;
+        flex-shrink: 0;
+      }
+      .tab {
+        flex: 1;
+        padding: 13px 0;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 500;
+        color: #9aa5b4;
+        border-bottom: 2.5px solid transparent;
+        cursor: pointer;
+      }
+      .tab.active {
+        color: #1565c0;
+        font-weight: 700;
+        border-bottom-color: #1565c0;
+      }
+
+      /* ── SCROLL AREA ── */
+      .scroll {
+        flex: 1;
+        overflow: hidden;
+      }
+
+      /* ── CARDS ── */
+      .card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 16px;
+        margin: 0 16px 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+      }
+      .card-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .card-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .card-icon.blue {
+        background: #e3f2fd;
+      }
+      .card-icon.green {
+        background: #e8f5e9;
+      }
+      .card-icon.purple {
+        background: #f3e5f5;
+      }
+      .card-icon.orange {
+        background: #fff3e0;
+      }
+      .card-icon.red {
+        background: #ffebe8;
+      }
+      .card-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1a1a2e;
+      }
+      .card-sub {
+        font-size: 12px;
+        color: #788;
+        font-weight: 500;
+        margin-top: 2px;
+      }
+      .card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* ── BADGES ── */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .badge.green {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .badge.blue {
+        background: #e3f2fd;
+        color: #1565c0;
+      }
+      .badge.orange {
+        background: #fff3e0;
+        color: #e65100;
+      }
+      .badge.red {
+        background: #ffebe8;
+        color: #c62828;
+      }
+      .badge.purple {
+        background: #f3e5f5;
+        color: #7b1fa2;
+      }
+      .badge.gray {
+        background: #f0f4f8;
+        color: #555;
+      }
+
+      /* ── BUTTONS ── */
+      .btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        border-radius: 14px;
+        font-size: 15px;
+        font-weight: 700;
+        text-align: center;
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+      }
+      .btn.primary {
+        background: #1565c0;
+        color: #fff;
+      }
+      .btn.secondary {
+        background: #e3f2fd;
+        color: #1565c0;
+      }
+      .btn.success {
+        background: #2e7d32;
+        color: #fff;
+      }
+      .btn.danger {
+        background: #ffebe8;
+        color: #c62828;
+      }
+      .btn.outline {
+        background: #fff;
+        color: #1565c0;
+        border: 2px solid #1565c0;
+      }
+      .btn.sm {
+        padding: 9px 18px;
+        font-size: 13px;
+        border-radius: 10px;
+        width: auto;
+        display: inline-block;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: #1565c0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      /* ── INPUTS ── */
+      .form-group {
+        margin-bottom: 14px;
+      }
+      .form-label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 6px;
+        display: block;
+      }
+      .form-input {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1.5px solid #dde5ef;
+        border-radius: 12px;
+        font-size: 14px;
+        color: #1a1a2e;
+        font-family: inherit;
+        background: #fafcff;
+      }
+      .form-input.focused {
+        border-color: #1565c0;
+        background: #fff;
+      }
+      .form-textarea {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1.5px solid #dde5ef;
+        border-radius: 12px;
+        font-size: 13px;
+        color: #1a1a2e;
+        resize: none;
+        font-family: inherit;
+        background: #fafcff;
+        height: 80px;
+      }
+
+      /* ── BOTTOM NAV ── */
+      .bottom-nav {
+        height: 82px;
+        background: #fff;
+        border-top: 1.5px solid #e8eef5;
+        display: flex;
+        align-items: flex-start;
+        padding-top: 10px;
+        flex-shrink: 0;
+      }
+      .nav-item {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        cursor: pointer;
+      }
+      .nav-icon {
+        font-size: 22px;
+        line-height: 1;
+      }
+      .nav-label {
+        font-size: 10px;
+        font-weight: 500;
+        color: #aab4be;
+      }
+      .nav-item.active .nav-label {
+        color: #1565c0;
+        font-weight: 700;
+      }
+      .nav-item.active .nav-icon {
+        color: #1565c0;
+      }
+      .nav-item .nav-icon {
+        color: #aab4be;
+      }
+
+      /* ── LIST ITEM ── */
+      .list-item {
+        display: flex;
+        align-items: center;
+        padding: 13px 20px;
+        background: #fff;
+        border-bottom: 1px solid #f0f5fa;
+        gap: 12px;
+        cursor: pointer;
+      }
+      .list-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .li-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .li-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #1a1a2e;
+      }
+      .li-sub {
+        font-size: 12px;
+        color: #788;
+        margin-top: 2px;
+      }
+      .li-arrow {
+        color: #bbbfc7;
+        font-size: 16px;
+      }
+
+      /* ── DETAIL ROWS ── */
+      .detail-section {
+        padding: 0 20px;
+        background: #fff;
+        margin-bottom: 10px;
+        border-radius: 16px;
+        margin: 0 16px 12px;
+      }
+      .d-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 11px 0;
+        border-bottom: 1px solid #f0f5fa;
+      }
+      .d-row:last-child {
+        border-bottom: none;
+      }
+      .d-label {
+        font-size: 12px;
+        color: #9aa5b4;
+        font-weight: 500;
+      }
+      .d-value {
+        font-size: 13px;
+        color: #1a1a2e;
+        font-weight: 600;
+        text-align: right;
+        max-width: 200px;
+        line-height: 1.4;
+      }
+      .d-value.green {
+        color: #2e7d32;
+      }
+      .d-value.blue {
+        color: #1565c0;
+      }
+      .d-value.red {
+        color: #c62828;
+      }
+      .d-value.orange {
+        color: #e65100;
+      }
+
+      /* ── SECTION HEADING ── */
+      .section-head {
+        padding: 12px 20px 6px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #9aa5b4;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+      }
+
+      /* ── AVATAR ── */
+      .avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 800;
+        flex-shrink: 0;
+      }
+      .avatar.blue {
+        background: #1565c0;
+        color: #fff;
+      }
+      .avatar.purple {
+        background: #7b1fa2;
+        color: #fff;
+      }
+      .avatar.green {
+        background: #2e7d32;
+        color: #fff;
+      }
+      .avatar.orange {
+        background: #bf360c;
+        color: #fff;
+      }
+      .avatar.lg {
+        width: 76px;
+        height: 76px;
+        font-size: 26px;
+      }
+
+      /* ── FAB ── */
+      .fab {
+        position: absolute;
+        bottom: 90px;
+        right: 20px;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: #1565c0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 20px rgba(21, 101, 192, 0.45);
+        font-size: 26px;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      /* ── TIMING PILLS ── */
+      .timing-pill {
+        display: inline-flex;
+        align-items: center;
+        background: #e3f2fd;
+        border-radius: 20px;
+        padding: 4px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #1565c0;
+        margin: 2px;
+      }
+      .timing-pill.done {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .timing-pill.warn {
+        background: #fff3e0;
+        color: #e65100;
+      }
+
+      /* ── RESULT BAR ── */
+      .result-item {
+        margin-bottom: 10px;
+      }
+      .result-name {
+        font-size: 12px;
+        color: #555;
+        font-weight: 500;
+        margin-bottom: 3px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .result-bar {
+        height: 7px;
+        border-radius: 4px;
+        background: #e8eef5;
+        overflow: hidden;
+      }
+      .result-fill {
+        height: 100%;
+        border-radius: 4px;
+      }
+      .result-fill.normal {
+        background: #2e7d32;
+        width: 58%;
+      }
+      .result-fill.high {
+        background: #e65100;
+        width: 78%;
+      }
+      .result-fill.low {
+        background: #1565c0;
+        width: 32%;
+      }
+
+      /* ── DEP CARD ── */
+      .dep-card {
+        margin: 0 20px 12px;
+        border-radius: 16px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .dep-card.active {
+        background: #f5ebf9;
+        border: 1.5px solid #d9b8e8;
+      }
+      .dep-card.add {
+        background: #f8fafd;
+        border: 1.5px dashed #c8dff5;
+      }
+
+      /* ── UTILS ── */
+      .flex {
+        display: flex;
+      }
+      .flex-col {
+        display: flex;
+        flex-direction: column;
+      }
+      .flex-between {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .flex-center {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .gap-4 {
+        gap: 4px;
+      }
+      .gap-6 {
+        gap: 6px;
+      }
+      .gap-8 {
+        gap: 8px;
+      }
+      .mt-4 {
+        margin-top: 4px;
+      }
+      .mt-8 {
+        margin-top: 8px;
+      }
+      .mt-12 {
+        margin-top: 12px;
+      }
+      .mt-16 {
+        margin-top: 16px;
+      }
+      .mt-20 {
+        margin-top: 20px;
+      }
+      .mb-4 {
+        margin-bottom: 4px;
+      }
+      .mb-8 {
+        margin-bottom: 8px;
+      }
+      .mb-12 {
+        margin-bottom: 12px;
+      }
+      .p-16 {
+        padding: 16px;
+      }
+      .p-20 {
+        padding: 20px;
+      }
+      .px-20 {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+      .py-8 {
+        padding-top: 8px;
+        padding-bottom: 8px;
+      }
+      .w-full {
+        width: 100%;
+      }
+      .text-xs {
+        font-size: 11px;
+      }
+      .text-sm {
+        font-size: 13px;
+      }
+      .text-base {
+        font-size: 15px;
+      }
+      .text-lg {
+        font-size: 17px;
+      }
+      .text-xl {
+        font-size: 20px;
+      }
+      .text-2xl {
+        font-size: 24px;
+      }
+      .font-bold {
+        font-weight: 700;
+      }
+      .font-semibold {
+        font-weight: 600;
+      }
+      .font-medium {
+        font-weight: 500;
+      }
+      .text-gray {
+        color: #9aa5b4;
+      }
+      .text-dark {
+        color: #1a1a2e;
+      }
+      .text-blue {
+        color: #1565c0;
+      }
+      .text-green {
+        color: #2e7d32;
+      }
+      .text-purple {
+        color: #7b1fa2;
+      }
+      .text-red {
+        color: #c62828;
+      }
+      .text-white {
+        color: #fff;
+      }
+      .text-center {
+        text-align: center;
+      }
+      .bg-white {
+        background: #fff;
+      }
+      .bg-light {
+        background: #f8fafd;
+      }
+      .rounded-full {
+        border-radius: 9999px;
+      }
+      .rounded-xl {
+        border-radius: 16px;
+      }
+      .divider {
+        height: 1px;
+        background: #e8eef5;
+        margin: 0;
+      }
+      .info-box {
+        background: #fff8e1;
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin: 0 20px 14px;
+        border-left: 3px solid #ffb300;
+      }
+      .info-box p {
+        font-size: 12px;
+        color: #5d4037;
+        font-weight: 500;
+        line-height: 1.5;
+      }
+      .action-row {
+        display: flex;
+        gap: 10px;
+        padding: 14px 20px 0;
+      }
+      .action-row .btn {
+        flex: 1;
+      }
+      .back-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+      .back-arrow {
+        font-size: 20px;
+      }
+      .screen-bg {
+        flex: 1;
+        overflow: hidden;
+        background: #f8fafd;
+        display: flex;
+        flex-direction: column;
+      }
+      .pad-top {
+        padding-top: 10px;
+      }
+
+      /* ── MEDICATION CARD ── */
+      .med-dose-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+      .med-card-status {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .check-circle {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+      }
+      .check-circle.done {
+        background: #e8f5e9;
+        color: #2e7d32;
+      }
+      .check-circle.pending {
+        background: #fff3e0;
+        color: #e65100;
+      }
+
+      /* ── LOGIN SCREEN ── */
+      .login-hero {
+        background: linear-gradient(
+          160deg,
+          #0d47a1 0%,
+          #1976d2 50%,
+          #42a5f5 100%
+        );
+        padding: 48px 32px 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .login-logo-icon {
+        width: 64px;
+        height: 64px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        margin-bottom: 12px;
+      }
+      .login-logo-text {
+        font-size: 28px;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.5px;
+      }
+      .login-tagline {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.75);
+        margin-top: 4px;
+      }
+      .login-form {
+        flex: 1;
+        background: #fff;
+        padding: 28px 24px 24px;
+        overflow: hidden;
+        border-radius: 28px 28px 0 0;
+        margin-top: -28px;
+      }
+
+      /* ── PROFILE BLOCK ── */
+      .profile-block {
+        background: linear-gradient(135deg, #1565c0 0%, #1976d2 100%);
+        padding: 24px 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        flex-shrink: 0;
+      }
+      .profile-info {
+        flex: 1;
+      }
+      .profile-edit-btn {
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 10px;
+        padding: 7px 13px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #fff;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="canvas-title">🩺 PocketMed — Prontuário do Paciente</div>
+    <div class="canvas-sub">
+      Design de Aplicativo Mobile · iOS · 390 × 844 pt · 14 telas
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SECTION: AUTENTICAÇÃO                          -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="section-label">Autenticação</div>
+    <div class="screens-row">
+      <!-- SCREEN 1 · LOGIN -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span class="s-bar light" style="height: 6px"></span
+              ><span class="s-bar light" style="height: 9px"></span
+              ><span class="s-bar light" style="height: 12px"></span
+              ><span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+
+          <div class="login-hero">
+            <div class="login-logo-icon">🩺</div>
+            <div class="login-logo-text">PocketMed</div>
+            <div class="login-tagline">Seu prontuário sempre com você</div>
+          </div>
+
+          <div class="login-form">
+            <div class="text-xl font-bold text-dark mb-8">Entrar</div>
+            <div class="text-sm text-gray mb-12">
+              Bem-vindo de volta! Acesse sua conta.
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">E-mail</label>
+              <input
+                class="form-input focused"
+                type="email"
+                value="fernando@email.com"
+                readonly
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Senha</label>
+              <input
+                class="form-input"
+                type="password"
+                value="••••••••"
+                readonly
+              />
+            </div>
+            <div
+              class="text-sm text-blue font-semibold"
+              style="text-align: right; margin-bottom: 20px; cursor: pointer"
+            >
+              Esqueci minha senha
+            </div>
+            <button class="btn primary" style="margin-bottom: 16px">
+              Entrar
+            </button>
+            <button class="btn secondary">Criar conta</button>
+            <div
+              style="
+                text-align: center;
+                margin-top: 16px;
+                font-size: 12px;
+                color: #9aa5b4;
+              "
+            >
+              Ao entrar, você concorda com nossos<br /><span
+                style="color: #1565c0; font-weight: 600"
+                >Termos de Uso e Política de Privacidade</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">01 · Login</div>
+      </div>
+
+      <!-- SCREEN 2 · REGISTER -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="back-btn">
+              <span class="back-arrow text-white">←</span
+              ><span class="header-title light text-sm">Voltar</span>
+            </div>
+            <div class="header-title light">Criar Conta</div>
+            <div style="width: 60px"></div>
+          </div>
+
+          <div
+            class="screen-bg"
+            style="background: #fff; padding: 20px 24px; overflow: hidden"
+          >
+            <div class="text-sm text-gray mb-12" style="line-height: 1.5">
+              Preencha seus dados para criar sua conta de titular.
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Nome completo *</label>
+              <input class="form-input" value="Fernando Luckesi" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label">CPF *</label>
+              <input class="form-input" value="123.456.789-00" readonly />
+            </div>
+            <div style="display: flex; gap: 10px">
+              <div class="form-group" style="flex: 1">
+                <label class="form-label">Data de nascimento *</label>
+                <input class="form-input" value="15/03/1990" readonly />
+              </div>
+              <div class="form-group" style="flex: 1">
+                <label class="form-label">Sexo *</label>
+                <input class="form-input" value="Masculino" readonly />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Telefone *</label>
+              <input class="form-input" value="(11) 99999-0000" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label">E-mail *</label>
+              <input
+                class="form-input focused"
+                value="fernando@email.com"
+                readonly
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Senha *</label>
+              <input class="form-input" value="••••••••" readonly />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Confirmar senha *</label>
+              <input class="form-input" value="••••••••" readonly />
+            </div>
+            <button class="btn primary" style="margin-top: 4px">
+              Criar Conta
+            </button>
+            <div
+              style="
+                text-align: center;
+                margin-top: 12px;
+                font-size: 13px;
+                color: #9aa5b4;
+              "
+            >
+              Já tenho conta ·
+              <span style="color: #1565c0; font-weight: 600">Entrar</span>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">02 · Cadastro</div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SECTION: CONSULTAS                             -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="section-label">Consultas</div>
+    <div class="screens-row">
+      <!-- SCREEN 3 · CONSULTAS — AGENDADAS (Titular) -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="header-title light">Consultas</div>
+            <div class="hdr-action on-blue">🔔</div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular da conta</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="tabs">
+            <div class="tab active">Agendadas (3)</div>
+            <div class="tab">Realizadas (12)</div>
+          </div>
+          <div class="screen-bg">
+            <div class="scroll pad-top">
+              <!-- Consulta 1 -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon blue">🩺</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Dr.ª Ana Lima</div>
+                      <div class="badge green">Agendada</div>
+                    </div>
+                    <div class="card-sub">Cardiologia</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div style="display: flex; gap: 16px; margin-top: 10px">
+                  <div class="flex-center gap-4">
+                    <span style="font-size: 14px">📅</span
+                    ><span class="text-sm text-gray">25 Mar 2026</span>
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span style="font-size: 14px">🕐</span
+                    ><span class="text-sm text-gray">14:30</span>
+                  </div>
+                </div>
+                <div class="flex-center gap-4 mt-4">
+                  <span style="font-size: 14px">📍</span
+                  ><span class="text-sm text-gray"
+                    >Instituto do Coração – SP</span
+                  >
+                </div>
+                <div class="card-footer mt-8">
+                  <span class="text-xs text-gray">Convênio Unimed</span>
+                  <span class="text-sm text-blue font-semibold"
+                    >Ver detalhes →</span
+                  >
+                </div>
+              </div>
+              <!-- Consulta 2 -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon purple">🧠</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Dr. Ricardo Motta</div>
+                      <div class="badge blue">Confirmada</div>
+                    </div>
+                    <div class="card-sub">Neurologia</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div style="display: flex; gap: 16px; margin-top: 10px">
+                  <div class="flex-center gap-4">
+                    <span>📅</span
+                    ><span class="text-sm text-gray">02 Abr 2026</span>
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>🕐</span><span class="text-sm text-gray">10:00</span>
+                  </div>
+                </div>
+                <div class="flex-center gap-4 mt-4">
+                  <span>📍</span
+                  ><span class="text-sm text-gray"
+                    >Clínica Neuro+ – Pinheiros</span
+                  >
+                </div>
+                <div class="card-footer mt-8">
+                  <span class="text-xs text-gray">Particular</span>
+                  <span class="text-sm text-blue font-semibold"
+                    >Ver detalhes →</span
+                  >
+                </div>
+              </div>
+              <!-- Consulta 3 -->
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon orange">🦴</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Dr. Paulo Sena</div>
+                      <div class="badge orange">Pendente</div>
+                    </div>
+                    <div class="card-sub">Ortopedia</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div style="display: flex; gap: 16px; margin-top: 10px">
+                  <div class="flex-center gap-4">
+                    <span>📅</span
+                    ><span class="text-sm text-gray">15 Abr 2026</span>
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>🕐</span><span class="text-sm text-gray">08:15</span>
+                  </div>
+                </div>
+                <div class="card-footer mt-8">
+                  <span class="text-xs text-gray">Bradesco Saúde</span>
+                  <span class="text-sm text-blue font-semibold"
+                    >Ver detalhes →</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="fab">＋</div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item active">
+              <div class="nav-icon">🗓️</div>
+              <div class="nav-label">Consultas</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">💊</div>
+              <div class="nav-label">Medicamentos</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">🧪</div>
+              <div class="nav-label">Exames</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">👤</div>
+              <div class="nav-label">Conta</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">03 · Consultas — Agendadas</div>
+      </div>
+
+      <!-- SCREEN 4 · CONSULTAS — REALIZADAS -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="header-title light">Consultas</div>
+            <div class="hdr-action on-blue">🔔</div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular da conta</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="tabs">
+            <div class="tab">Agendadas (3)</div>
+            <div class="tab active">Realizadas (12)</div>
+          </div>
+          <div class="screen-bg">
+            <div class="scroll pad-top">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon blue">🩺</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Dr.ª Ana Lima</div>
+                      <div class="badge gray">Realizada</div>
+                    </div>
+                    <div class="card-sub">Cardiologia</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div style="display: flex; gap: 16px; margin-top: 10px">
+                  <div class="flex-center gap-4">
+                    <span>📅</span
+                    ><span class="text-sm text-gray">10 Jan 2026</span>
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>🕐</span><span class="text-sm text-gray">14:30</span>
+                  </div>
+                </div>
+                <div
+                  style="
+                    background: #f8fafd;
+                    border-radius: 10px;
+                    padding: 10px;
+                    margin-top: 10px;
+                  "
+                >
+                  <div class="text-xs text-gray font-semibold mb-4">
+                    PARECER DO MÉDICO
+                  </div>
+                  <div class="text-sm text-dark" style="line-height: 1.5">
+                    Paciente apresenta pressão arterial controlada. ECG dentro
+                    dos padrões normais. Manter medicação atual.
+                  </div>
+                </div>
+                <div class="card-footer mt-8">
+                  <span class="text-xs text-gray">Convênio Unimed</span>
+                  <span class="text-sm text-blue font-semibold"
+                    >Ver detalhes →</span
+                  >
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon green">🌿</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Dr.ª Cecília Ramos</div>
+                      <div class="badge gray">Realizada</div>
+                    </div>
+                    <div class="card-sub">Clínica Geral</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div style="display: flex; gap: 16px; margin-top: 10px">
+                  <div class="flex-center gap-4">
+                    <span>📅</span
+                    ><span class="text-sm text-gray">28 Nov 2025</span>
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>🕐</span><span class="text-sm text-gray">09:00</span>
+                  </div>
+                </div>
+                <div
+                  style="
+                    background: #f8fafd;
+                    border-radius: 10px;
+                    padding: 10px;
+                    margin-top: 10px;
+                  "
+                >
+                  <div class="text-xs text-gray font-semibold mb-4">
+                    RECOMENDAÇÕES
+                  </div>
+                  <div class="text-sm text-dark" style="line-height: 1.5">
+                    Retorno em 3 meses. Solicitar hemograma completo e glicose
+                    de jejum.
+                  </div>
+                </div>
+                <div class="card-footer mt-8">
+                  <span class="text-xs text-gray">Particular</span>
+                  <span class="text-sm text-blue font-semibold"
+                    >Ver detalhes →</span
+                  >
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon purple">👁️</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Dr. Sérgio Neves</div>
+                      <div class="badge gray">Realizada</div>
+                    </div>
+                    <div class="card-sub">Oftalmologia</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div style="display: flex; gap: 16px; margin-top: 10px">
+                  <div class="flex-center gap-4">
+                    <span>📅</span
+                    ><span class="text-sm text-gray">05 Out 2025</span>
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>🕐</span><span class="text-sm text-gray">16:00</span>
+                  </div>
+                </div>
+                <div class="card-footer mt-8">
+                  <span class="text-xs text-gray">Amil</span>
+                  <span class="text-sm text-blue font-semibold"
+                    >Ver detalhes →</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="fab">＋</div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item active">
+              <div class="nav-icon">🗓️</div>
+              <div class="nav-label">Consultas</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">💊</div>
+              <div class="nav-label">Medicamentos</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">🧪</div>
+              <div class="nav-label">Exames</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">👤</div>
+              <div class="nav-label">Conta</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">04 · Consultas — Realizadas</div>
+      </div>
+
+      <!-- SCREEN 5 · CONSULTA DETALHE -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="back-btn">
+              <span class="back-arrow text-white">←</span>
+            </div>
+            <div class="header-title light">Detalhe da Consulta</div>
+            <div class="hdr-action on-blue">✏️</div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="screen-bg">
+            <div class="scroll">
+              <!-- Doctor card -->
+              <div
+                style="
+                  background: linear-gradient(135deg, #1565c0, #1976d2);
+                  padding: 20px;
+                  display: flex;
+                  align-items: center;
+                  gap: 14px;
+                  flex-shrink: 0;
+                "
+              >
+                <div
+                  class="avatar blue lg"
+                  style="background: rgba(255, 255, 255, 0.2); font-size: 28px"
+                >
+                  👩‍⚕️
+                </div>
+                <div>
+                  <div class="text-lg font-bold text-white">Dr.ª Ana Lima</div>
+                  <div class="text-sm text-white" style="opacity: 0.8">
+                    Cardiologista
+                  </div>
+                  <div class="text-xs text-white mt-4" style="opacity: 0.7">
+                    CRM-SP 12.345
+                  </div>
+                </div>
+                <div class="badge green" style="margin-left: auto">
+                  Agendada
+                </div>
+              </div>
+
+              <div class="section-head">INFORMAÇÕES DA CONSULTA</div>
+              <div class="detail-section">
+                <div class="d-row">
+                  <div class="d-label">📅 Data</div>
+                  <div class="d-value">25 de Março de 2026</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">🕐 Horário</div>
+                  <div class="d-value">14:30 — 15:00</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">📍 Local</div>
+                  <div class="d-value">
+                    Instituto do Coração<br />Av. Dr. Enéas, 44 – SP
+                  </div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">🏥 Convênio</div>
+                  <div class="d-value blue">Unimed Nacional</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">🔖 Nº Guia</div>
+                  <div class="d-value">2026031400156</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">💬 Motivo</div>
+                  <div class="d-value">Consulta de rotina – pressão alta</div>
+                </div>
+              </div>
+
+              <div class="section-head">OBSERVAÇÕES</div>
+              <div class="card" style="margin-bottom: 4px">
+                <div class="text-sm text-dark" style="line-height: 1.6">
+                  Levar exames recentes de colesterol e hemograma. Trazer lista
+                  de medicamentos em uso.
+                </div>
+              </div>
+
+              <div class="action-row">
+                <button class="btn success sm" style="flex: 1">
+                  ✓ Finalizar Consulta
+                </button>
+              </div>
+              <div style="height: 16px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">05 · Detalhe da Consulta</div>
+      </div>
+
+      <!-- SCREEN 6 · CONSULTA EDIT -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="back-btn">
+              <span class="back-arrow text-white">←</span>
+            </div>
+            <div class="header-title light">Editar Consulta</div>
+            <div style="width: 60px"></div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="screen-bg" style="background: #f8fafd">
+            <div class="scroll" style="padding: 16px 20px; overflow: hidden">
+              <div class="form-group">
+                <label class="form-label">Médico / Especialista *</label>
+                <input class="form-input" value="Dr.ª Ana Lima" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Especialidade *</label>
+                <input class="form-input" value="Cardiologia" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">CRM (opcional)</label>
+                <input class="form-input" value="CRM-SP 12.345" readonly />
+              </div>
+              <div style="display: flex; gap: 10px">
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Data *</label>
+                  <input
+                    class="form-input focused"
+                    value="25/03/2026"
+                    readonly
+                  />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Horário *</label>
+                  <input class="form-input" value="14:30" readonly />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Local / Clínica</label>
+                <input
+                  class="form-input"
+                  value="Instituto do Coração – SP"
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Convênio / Tipo de atendimento</label>
+                <input class="form-input" value="Unimed Nacional" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nº da Guia</label>
+                <input class="form-input" value="2026031400156" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Motivo da consulta</label>
+                <textarea class="form-textarea" readonly>
+Consulta de rotina – acompanhamento da pressão alta</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">Observações</label>
+                <textarea class="form-textarea" readonly>
+Levar exames recentes de colesterol e hemograma.</textarea
+                >
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 6px">
+                <button class="btn outline" style="flex: 1; padding: 13px">
+                  Cancelar
+                </button>
+                <button class="btn primary" style="flex: 1; padding: 13px">
+                  Salvar
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">06 · Editar Consulta</div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SECTION: FINALIZAR + MEDICAMENTOS              -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="section-label">Finalizar Consulta & Medicamentos</div>
+    <div class="screens-row">
+      <!-- SCREEN 7 · FINALIZAR CONSULTA -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="back-btn">
+              <span class="back-arrow text-white">←</span>
+            </div>
+            <div class="header-title light">Finalizar Consulta</div>
+            <div style="width: 60px"></div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="screen-bg" style="background: #f8fafd">
+            <div class="scroll" style="padding: 16px 20px; overflow: hidden">
+              <!-- Mini consulta summary -->
+              <div
+                style="
+                  background: #fff;
+                  border-radius: 14px;
+                  padding: 14px;
+                  margin-bottom: 16px;
+                  display: flex;
+                  align-items: center;
+                  gap: 12px;
+                  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+                "
+              >
+                <div style="font-size: 28px">👩‍⚕️</div>
+                <div>
+                  <div class="text-base font-bold text-dark">
+                    Dr.ª Ana Lima – Cardiologia
+                  </div>
+                  <div class="text-sm text-gray">
+                    📅 25/03/2026 às 14:30 · InCorHC
+                  </div>
+                </div>
+              </div>
+
+              <div
+                style="
+                  background: #e8f5e9;
+                  border-radius: 12px;
+                  padding: 12px 14px;
+                  margin-bottom: 16px;
+                  border-left: 3px solid #2e7d32;
+                "
+              >
+                <div
+                  class="text-xs font-bold text-green mb-4"
+                  style="letter-spacing: 0.5px"
+                >
+                  CONFIRMAÇÃO
+                </div>
+                <div class="text-sm text-dark" style="line-height: 1.5">
+                  Informe como foi a consulta. Esses dados ficam salvos em seu
+                  prontuário.
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label
+                  class="form-label"
+                  style="
+                    font-size: 13px;
+                    color: #1a1a2e;
+                    font-weight: 700;
+                    margin-bottom: 8px;
+                  "
+                  >📋 Parecer do Médico</label
+                >
+                <div class="text-xs text-gray mb-8">
+                  O que o médico disse sobre seu quadro de saúde?
+                </div>
+                <textarea class="form-textarea" style="height: 100px" readonly>
+Pressão arterial controlada em 120/80 mmHg. ECG dentro dos padrões normais. Solicita novo exame de colesterol em 6 meses.</textarea
+                >
+              </div>
+
+              <div class="form-group">
+                <label
+                  class="form-label"
+                  style="
+                    font-size: 13px;
+                    color: #1a1a2e;
+                    font-weight: 700;
+                    margin-bottom: 8px;
+                  "
+                  >💡 Recomendações do Médico</label
+                >
+                <div class="text-xs text-gray mb-8">
+                  Orientações, mudanças de hábito, dieta, exercícios...
+                </div>
+                <textarea class="form-textarea" style="height: 100px" readonly>
+Manter atividade física mínima de 30 min/dia. Reduzir ingestão de sódio. Retornar em 6 meses ou em caso de sintomas.</textarea
+                >
+              </div>
+
+              <div class="form-group">
+                <label
+                  class="form-label"
+                  style="
+                    font-size: 13px;
+                    color: #1a1a2e;
+                    font-weight: 700;
+                    margin-bottom: 8px;
+                  "
+                  >📁 Arquivo / Receita (opcional)</label
+                >
+                <div
+                  style="
+                    border: 1.5px dashed #c8dff5;
+                    border-radius: 12px;
+                    padding: 16px;
+                    text-align: center;
+                    background: #f8fafd;
+                  "
+                >
+                  <div style="font-size: 24px; margin-bottom: 6px">📤</div>
+                  <div class="text-sm text-blue font-semibold">
+                    Anexar receita ou documento
+                  </div>
+                  <div class="text-xs text-gray mt-4">
+                    PDF, JPG ou PNG · até 10 MB
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn success" style="margin-top: 8px">
+                ✓ Confirmar e Finalizar
+              </button>
+              <button
+                class="btn ghost"
+                style="
+                  margin-top: 8px;
+                  text-align: center;
+                  display: block;
+                  width: 100%;
+                "
+              >
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">07 · Finalizar Consulta</div>
+      </div>
+
+      <!-- SCREEN 8 · MEDICAMENTOS — EM USO -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="header-title light">Medicamentos</div>
+            <div class="hdr-action on-blue">＋</div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="tabs">
+            <div class="tab active">Em Uso (4)</div>
+            <div class="tab">Finalizados (8)</div>
+          </div>
+          <div class="screen-bg">
+            <div class="scroll pad-top">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon blue">💊</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Losartana</div>
+                      <div class="badge blue">50 mg</div>
+                    </div>
+                    <div class="card-sub">Antihipertensivo</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div style="margin-top: 10px">
+                  <div class="flex-between">
+                    <div class="text-sm text-gray">Freq: 1x ao dia</div>
+                    <div class="flex-center gap-4">
+                      <span class="timing-pill done">✓ 08:00</span>
+                    </div>
+                  </div>
+                  <div class="med-card-status">
+                    <div class="check-circle done">✓</div>
+                    <div class="text-xs text-green font-semibold">
+                      Tomado hoje às 08:02
+                    </div>
+                    <div class="text-xs text-gray" style="margin-left: auto">
+                      Próxima: amanhã 08:00
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer mt-8">
+                  <span class="text-xs text-gray"
+                    >Dr.ª Ana Lima · 10 Jan 2026</span
+                  >
+                  <span class="text-sm text-blue font-semibold"
+                    >Detalhes →</span
+                  >
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon orange">💊</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Atorvastatina</div>
+                      <div class="badge orange">20 mg</div>
+                    </div>
+                    <div class="card-sub">Hipolipemiante</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div style="margin-top: 10px">
+                  <div class="flex-between">
+                    <div class="text-sm text-gray">Freq: 1x ao dia</div>
+                    <div class="flex-center gap-4">
+                      <span class="timing-pill warn">⏰ 22:00</span>
+                    </div>
+                  </div>
+                  <div class="med-card-status">
+                    <div class="check-circle pending">!</div>
+                    <div class="text-xs font-semibold" style="color: #e65100">
+                      Pendente — hoje às 22:00
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer mt-8">
+                  <span class="text-xs text-gray"
+                    >Dr.ª Ana Lima · 10 Jan 2026</span
+                  >
+                  <span class="text-sm text-blue font-semibold"
+                    >Detalhes →</span
+                  >
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon green">💊</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Omeprazol</div>
+                      <div class="badge green">20 mg</div>
+                    </div>
+                    <div class="card-sub">Protetor Gástrico</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div style="margin-top: 10px">
+                  <div class="flex-between">
+                    <div class="text-sm text-gray">Freq: 1x ao dia (jejum)</div>
+                    <div class="flex-center gap-4">
+                      <span class="timing-pill done">✓ 07:30</span>
+                    </div>
+                  </div>
+                  <div class="med-card-status">
+                    <div class="check-circle done">✓</div>
+                    <div class="text-xs text-green font-semibold">
+                      Tomado hoje às 07:31
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fab">＋</div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item">
+              <div class="nav-icon">🗓️</div>
+              <div class="nav-label">Consultas</div>
+            </div>
+            <div class="nav-item active">
+              <div class="nav-icon">💊</div>
+              <div class="nav-label">Medicamentos</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">🧪</div>
+              <div class="nav-label">Exames</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">👤</div>
+              <div class="nav-label">Conta</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">08 · Medicamentos — Em Uso</div>
+      </div>
+
+      <!-- SCREEN 9 · MEDICAMENTO DETALHE -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="back-btn">
+              <span class="back-arrow text-white">←</span>
+            </div>
+            <div class="header-title light">Detalhes</div>
+            <div class="hdr-action on-blue">✏️</div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="screen-bg">
+            <div class="scroll">
+              <!-- Medication hero -->
+              <div
+                style="
+                  background: linear-gradient(135deg, #1565c0, #1976d2);
+                  padding: 20px;
+                  flex-shrink: 0;
+                  text-align: center;
+                "
+              >
+                <div style="font-size: 48px; margin-bottom: 8px">💊</div>
+                <div class="text-xl font-bold text-white">
+                  Losartana Potássica
+                </div>
+                <div class="text-sm text-white mt-4" style="opacity: 0.8">
+                  50 mg · Comprimido revestido
+                </div>
+                <div
+                  class="badge blue"
+                  style="
+                    background: rgba(255, 255, 255, 0.2);
+                    color: #fff;
+                    margin-top: 10px;
+                  "
+                >
+                  ✓ Em Uso
+                </div>
+              </div>
+
+              <div class="section-head">POSOLOGIA</div>
+              <div class="detail-section">
+                <div class="d-row">
+                  <div class="d-label">💊 Dosagem</div>
+                  <div class="d-value">50 mg (1 comprimido)</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">🔄 Frequência</div>
+                  <div class="d-value">1x ao dia</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">🕐 Horários</div>
+                  <div class="d-value">
+                    <span class="timing-pill done" style="font-size: 11px"
+                      >08:00</span
+                    >
+                  </div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">🥛 Modo de uso</div>
+                  <div class="d-value">Via oral com água</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">🍽️ Instruções</div>
+                  <div class="d-value">
+                    Pode ser tomado com ou sem alimentos
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-head">PERÍODO DE TRATAMENTO</div>
+              <div class="detail-section">
+                <div class="d-row">
+                  <div class="d-label">📅 Início</div>
+                  <div class="d-value">10 de Janeiro de 2026</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">📅 Término</div>
+                  <div class="d-value blue">Uso contínuo</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">📦 Qtd. restante</div>
+                  <div class="d-value orange">12 comprimidos</div>
+                </div>
+              </div>
+
+              <div class="section-head">INFORMAÇÕES DO MEDICAMENTO</div>
+              <div class="detail-section">
+                <div class="d-row">
+                  <div class="d-label">🏭 Fabricante</div>
+                  <div class="d-value">EMS S/A</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">📋 Classe</div>
+                  <div class="d-value">Antihipertensivo (ARA II)</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">👩‍⚕️ Prescritor</div>
+                  <div class="d-value">Dr.ª Ana Lima – Cardiologia</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">⚠️ Tarja</div>
+                  <div class="d-value red">Tarja Vermelha</div>
+                </div>
+              </div>
+
+              <div class="section-head">OBSERVAÇÕES / INTERAÇÕES</div>
+              <div class="card" style="margin-bottom: 8px">
+                <div class="text-sm text-dark" style="line-height: 1.6">
+                  Evitar uso com anti-inflamatórios (AINEs). Monitorar potássio
+                  sérico. Não interromper o uso sem orientação médica.
+                </div>
+              </div>
+              <div style="height: 10px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">09 · Detalhe do Medicamento</div>
+      </div>
+
+      <!-- SCREEN 10 · MEDICAMENTO EDIT -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="back-btn">
+              <span class="back-arrow text-white">←</span>
+            </div>
+            <div class="header-title light">Editar Medicamento</div>
+            <div style="width: 60px"></div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="screen-bg" style="background: #f8fafd">
+            <div class="scroll" style="padding: 16px 20px; overflow: hidden">
+              <div class="form-group">
+                <label class="form-label">Nome do medicamento *</label>
+                <input
+                  class="form-input focused"
+                  value="Losartana Potássica"
+                  readonly
+                />
+              </div>
+              <div style="display: flex; gap: 10px">
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Dosagem *</label>
+                  <input class="form-input" value="50 mg" readonly />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Forma</label>
+                  <input class="form-input" value="Comprimido" readonly />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Via de administração *</label>
+                <input class="form-input" value="Oral" readonly />
+              </div>
+              <div style="display: flex; gap: 10px">
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Frequência *</label>
+                  <input class="form-input" value="1x ao dia" readonly />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Qtd por dose</label>
+                  <input class="form-input" value="1 comprimido" readonly />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Horários de administração *</label>
+                <input class="form-input" value="08:00" readonly />
+                <div class="text-xs text-gray mt-4">
+                  Separe múltiplos horários com vírgula: 08:00, 14:00, 20:00
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px">
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Data de início *</label>
+                  <input class="form-input" value="10/01/2026" readonly />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Data de término</label>
+                  <input class="form-input" value="Contínuo" readonly />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Médico prescritor</label>
+                <input class="form-input" value="Dr.ª Ana Lima" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Fabricante / Laboratório</label>
+                <input class="form-input" value="EMS S/A" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Instruções especiais</label>
+                <textarea class="form-textarea" readonly>
+Pode ser tomado com ou sem alimentos. Evitar uso com anti-inflamatórios.</textarea
+                >
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 4px">
+                <button class="btn outline" style="flex: 1; padding: 13px">
+                  Cancelar
+                </button>
+                <button class="btn primary" style="flex: 1; padding: 13px">
+                  Salvar
+                </button>
+              </div>
+              <div style="height: 8px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">10 · Editar Medicamento</div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SECTION: EXAMES                                -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="section-label">Exames</div>
+    <div class="screens-row">
+      <!-- SCREEN 11 · EXAMES — AGENDADOS -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="header-title light">Exames</div>
+            <div class="hdr-action on-blue">＋</div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="tabs">
+            <div class="tab active">Agendados (3)</div>
+            <div class="tab">Realizados (9)</div>
+          </div>
+          <div class="screen-bg">
+            <div class="scroll pad-top">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon blue">🧪</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Hemograma Completo</div>
+                      <div class="badge blue">Agendado</div>
+                    </div>
+                    <div class="card-sub">Exame Laboratorial</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div
+                  style="
+                    margin-top: 10px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                  "
+                >
+                  <div class="flex-center gap-4">
+                    <span>📅</span
+                    ><span class="text-sm text-gray">20 Mar 2026 · 07:30</span>
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>🏥</span
+                    ><span class="text-sm text-gray"
+                      >Laboratório Fleury – Pinheiros</span
+                    >
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>👩‍⚕️</span
+                    ><span class="text-sm text-gray"
+                      >Solicitante: Dr.ª Cecília Ramos</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      background: #fff3e0;
+                      border-radius: 8px;
+                      padding: 7px 10px;
+                      margin-top: 4px;
+                    "
+                  >
+                    <span class="text-xs font-semibold" style="color: #e65100"
+                      >⚠️ Preparo: Jejum de 8 horas</span
+                    >
+                  </div>
+                </div>
+                <div class="card-footer mt-8">
+                  <span class="text-xs text-gray"
+                    >Unimed · Guia 2026031500091</span
+                  >
+                  <span class="text-sm text-blue font-semibold"
+                    >Ver detalhes →</span
+                  >
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon purple">🔬</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Ecocardiograma</div>
+                      <div class="badge blue">Agendado</div>
+                    </div>
+                    <div class="card-sub">Exame de Imagem</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div
+                  style="
+                    margin-top: 10px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                  "
+                >
+                  <div class="flex-center gap-4">
+                    <span>📅</span
+                    ><span class="text-sm text-gray">01 Abr 2026 · 09:00</span>
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>🏥</span
+                    ><span class="text-sm text-gray"
+                      >Instituto do Coração – SP</span
+                    >
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>👩‍⚕️</span
+                    ><span class="text-sm text-gray"
+                      >Solicitante: Dr.ª Ana Lima</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      background: #e3f2fd;
+                      border-radius: 8px;
+                      padding: 7px 10px;
+                      margin-top: 4px;
+                    "
+                  >
+                    <span class="text-xs font-semibold" style="color: #1565c0"
+                      >ℹ️ Preparo: Não requer preparo especial</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-icon orange">🩸</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Perfil Lipídico</div>
+                      <div class="badge orange">Pendente</div>
+                    </div>
+                    <div class="card-sub">Exame Laboratorial</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div
+                  style="
+                    margin-top: 10px;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                  "
+                >
+                  <div class="flex-center gap-4">
+                    <span>📅</span
+                    ><span class="text-sm text-gray">Sem data definida</span>
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>👩‍⚕️</span
+                    ><span class="text-sm text-gray"
+                      >Solicitante: Dr.ª Ana Lima</span
+                    >
+                  </div>
+                  <div
+                    style="
+                      background: #fff3e0;
+                      border-radius: 8px;
+                      padding: 7px 10px;
+                      margin-top: 4px;
+                    "
+                  >
+                    <span class="text-xs font-semibold" style="color: #e65100"
+                      >⚠️ Preparo: Jejum de 12 horas</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="fab">＋</div>
+          </div>
+          <div class="bottom-nav">
+            <div class="nav-item">
+              <div class="nav-icon">🗓️</div>
+              <div class="nav-label">Consultas</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">💊</div>
+              <div class="nav-label">Medicamentos</div>
+            </div>
+            <div class="nav-item active">
+              <div class="nav-icon">🧪</div>
+              <div class="nav-label">Exames</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">👤</div>
+              <div class="nav-label">Conta</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">11 · Exames — Agendados</div>
+      </div>
+
+      <!-- SCREEN 12 · EXAME DETALHE (Realizado) -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="back-btn">
+              <span class="back-arrow text-white">←</span>
+            </div>
+            <div class="header-title light">Resultado do Exame</div>
+            <div class="hdr-action on-blue">✏️</div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="screen-bg">
+            <div class="scroll">
+              <div
+                style="
+                  background: linear-gradient(135deg, #2e7d32, #388e3c);
+                  padding: 18px 20px;
+                  flex-shrink: 0;
+                "
+              >
+                <div class="text-xl font-bold text-white">
+                  Hemograma Completo
+                </div>
+                <div class="flex-center gap-8 mt-4">
+                  <div
+                    class="badge green"
+                    style="background: rgba(255, 255, 255, 0.2); color: #fff"
+                  >
+                    ✓ Realizado
+                  </div>
+                  <div class="text-sm text-white" style="opacity: 0.8">
+                    03 Jan 2026 · 07:45
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-head">SOLICITAÇÃO</div>
+              <div class="detail-section">
+                <div class="d-row">
+                  <div class="d-label">👩‍⚕️ Solicitante</div>
+                  <div class="d-value">Dr.ª Cecília Ramos – Clínica Geral</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">🏥 Laboratório</div>
+                  <div class="d-value">Laboratório Fleury – Pinheiros</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">📋 Tipo</div>
+                  <div class="d-value">Hematologia</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">🏥 Convênio</div>
+                  <div class="d-value">Unimed Nacional</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">🔖 Nº Guia</div>
+                  <div class="d-value">2026010300028</div>
+                </div>
+                <div class="d-row">
+                  <div class="d-label">⚠️ Preparo</div>
+                  <div class="d-value orange">Jejum 8h</div>
+                </div>
+              </div>
+
+              <div class="section-head">RESULTADOS</div>
+              <div class="card" style="margin-bottom: 10px">
+                <div class="result-item">
+                  <div class="result-name">
+                    <span>🔴 Hemácias</span
+                    ><span class="font-bold"
+                      >5,1 M/µL <span class="text-green">Normal</span></span
+                    >
+                  </div>
+                  <div class="result-bar">
+                    <div class="result-fill normal" style="width: 62%"></div>
+                  </div>
+                  <div class="text-xs text-gray mt-4">Ref: 4,5 – 6,0 M/µL</div>
+                </div>
+                <div class="divider" style="margin: 10px 0"></div>
+                <div class="result-item">
+                  <div class="result-name">
+                    <span>⚪ Leucócitos</span
+                    ><span class="font-bold"
+                      >9.800 /µL
+                      <span class="text-orange" style="color: #e65100"
+                        >Elevado</span
+                      ></span
+                    >
+                  </div>
+                  <div class="result-bar">
+                    <div
+                      class="result-fill high"
+                      style="background: #e65100; width: 74%"
+                    ></div>
+                  </div>
+                  <div class="text-xs text-gray mt-4">
+                    Ref: 4.000 – 9.000 /µL
+                  </div>
+                </div>
+                <div class="divider" style="margin: 10px 0"></div>
+                <div class="result-item">
+                  <div class="result-name">
+                    <span>💜 Plaquetas</span
+                    ><span class="font-bold"
+                      >220.000 /µL <span class="text-green">Normal</span></span
+                    >
+                  </div>
+                  <div class="result-bar">
+                    <div class="result-fill normal" style="width: 55%"></div>
+                  </div>
+                  <div class="text-xs text-gray mt-4">
+                    Ref: 150.000 – 400.000 /µL
+                  </div>
+                </div>
+                <div class="divider" style="margin: 10px 0"></div>
+                <div class="result-item">
+                  <div class="result-name">
+                    <span>🔵 Hemoglobina</span
+                    ><span class="font-bold"
+                      >14,2 g/dL <span class="text-green">Normal</span></span
+                    >
+                  </div>
+                  <div class="result-bar">
+                    <div class="result-fill normal" style="width: 60%"></div>
+                  </div>
+                  <div class="text-xs text-gray mt-4">
+                    Ref: 13,5 – 17,5 g/dL
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-head">OBSERVAÇÕES DO LABORATÓRIO</div>
+              <div class="card" style="margin-bottom: 8px">
+                <div class="text-sm text-dark" style="line-height: 1.6">
+                  Leucocitose discreta, possivelmente relacionada a processo
+                  infeccioso leve. Recomenda-se correlação clínica e reavaliação
+                  em 30 dias.
+                </div>
+              </div>
+
+              <!-- PDF -->
+              <div
+                style="
+                  margin: 0 16px 12px;
+                  background: #fff;
+                  border-radius: 14px;
+                  padding: 14px;
+                  display: flex;
+                  align-items: center;
+                  gap: 12px;
+                  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+                "
+              >
+                <div
+                  style="
+                    width: 42px;
+                    height: 42px;
+                    background: #ffebe8;
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 22px;
+                  "
+                >
+                  📄
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-dark">
+                    hemograma_fleury_jan2026.pdf
+                  </div>
+                  <div class="text-xs text-gray">2,3 MB · Laudo completo</div>
+                </div>
+                <div
+                  class="text-blue font-semibold text-sm"
+                  style="margin-left: auto"
+                >
+                  Abrir
+                </div>
+              </div>
+              <div style="height: 8px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">12 · Detalhe do Exame</div>
+      </div>
+
+      <!-- SCREEN 12B · EXAME EDIT -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="back-btn">
+              <span class="back-arrow text-white">←</span>
+            </div>
+            <div class="header-title light">Editar Exame</div>
+            <div style="width: 60px"></div>
+          </div>
+          <div class="ctx-bar main">
+            <div class="ctx-dot main">FL</div>
+            <div class="ctx-info">
+              <div class="ctx-name">Fernando Luckesi</div>
+              <div class="ctx-role">👤 Titular</div>
+            </div>
+            <div class="ctx-btn main">Trocar ▾</div>
+          </div>
+          <div class="screen-bg" style="background: #f8fafd">
+            <div class="scroll" style="padding: 16px 20px; overflow: hidden">
+              <div class="form-group">
+                <label class="form-label">Nome do exame *</label>
+                <input
+                  class="form-input focused"
+                  value="Hemograma Completo"
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tipo de exame *</label>
+                <input
+                  class="form-input"
+                  value="Laboratorial – Hematologia"
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Médico solicitante</label>
+                <input class="form-input" value="Dr.ª Cecília Ramos" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Laboratório / Hospital *</label>
+                <input
+                  class="form-input"
+                  value="Laboratório Fleury – Pinheiros"
+                  readonly
+                />
+              </div>
+              <div style="display: flex; gap: 10px">
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Data de realização *</label>
+                  <input class="form-input" value="03/01/2026" readonly />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Horário</label>
+                  <input class="form-input" value="07:45" readonly />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Convênio / Pagamento</label>
+                <input class="form-input" value="Unimed Nacional" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nº da guia</label>
+                <input class="form-input" value="2026010300028" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Preparo necessário</label>
+                <input class="form-input" value="Jejum de 8 horas" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Status *</label>
+                <input class="form-input" value="Realizado" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label"
+                  >Observações / Resultado resumido</label
+                >
+                <textarea class="form-textarea" readonly>
+Leucocitose discreta. Correlação clínica recomendada.</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">Arquivo (laudo)</label>
+                <div
+                  style="
+                    border: 1.5px dashed #c8dff5;
+                    border-radius: 12px;
+                    padding: 14px;
+                    text-align: center;
+                    background: #f8fafd;
+                  "
+                >
+                  <div style="font-size: 20px; margin-bottom: 4px">📄</div>
+                  <div class="text-xs text-blue font-semibold">
+                    hemograma_fleury_jan2026.pdf
+                  </div>
+                  <div class="text-xs text-gray mt-4">
+                    Toque para substituir
+                  </div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 10px; margin-top: 4px">
+                <button class="btn outline" style="flex: 1; padding: 13px">
+                  Cancelar
+                </button>
+                <button class="btn primary" style="flex: 1; padding: 13px">
+                  Salvar
+                </button>
+              </div>
+              <div style="height: 8px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">13 · Editar Exame</div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════════════════════ -->
+    <!-- SECTION: CONTA & DEPENDENTES                   -->
+    <!-- ════════════════════════════════════════════════ -->
+    <div class="section-label">Conta & Dependentes</div>
+    <div class="screens-row">
+      <!-- SCREEN 13 · CONTA -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="header-title light">Minha Conta</div>
+            <div class="hdr-action on-blue">⚙️</div>
+          </div>
+
+          <div class="screen-bg">
+            <div class="scroll">
+              <!-- Profile block -->
+              <div
+                style="
+                  background: linear-gradient(135deg, #1565c0, #1976d2);
+                  padding: 22px 20px;
+                  display: flex;
+                  align-items: center;
+                  gap: 16px;
+                  flex-shrink: 0;
+                "
+              >
+                <div class="avatar blue lg">FL</div>
+                <div style="flex: 1">
+                  <div class="text-lg font-bold text-white">
+                    Fernando Luckesi
+                  </div>
+                  <div class="text-sm text-white mt-4" style="opacity: 0.8">
+                    fernando@email.com
+                  </div>
+                  <div class="text-xs text-white mt-4" style="opacity: 0.7">
+                    CPF: 123.456.789-00 · 36 anos
+                  </div>
+                </div>
+                <div class="profile-edit-btn">Editar</div>
+              </div>
+
+              <div
+                style="
+                  padding: 14px 20px;
+                  background: #fff;
+                  border-bottom: 1px solid #f0f5fa;
+                "
+              >
+                <div class="flex-center gap-8">
+                  <div
+                    style="
+                      text-align: center;
+                      flex: 1;
+                      border-right: 1px solid #e8eef5;
+                      padding-right: 16px;
+                    "
+                  >
+                    <div class="text-xl font-bold text-blue">15</div>
+                    <div class="text-xs text-gray">Consultas</div>
+                  </div>
+                  <div
+                    style="
+                      text-align: center;
+                      flex: 1;
+                      border-right: 1px solid #e8eef5;
+                      padding-right: 16px;
+                    "
+                  >
+                    <div class="text-xl font-bold text-blue">4</div>
+                    <div class="text-xs text-gray">Medicamentos</div>
+                  </div>
+                  <div style="text-align: center; flex: 1">
+                    <div class="text-xl font-bold text-blue">12</div>
+                    <div class="text-xs text-gray">Exames</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-head">DEPENDENTES (2)</div>
+              <div class="dep-card active">
+                <div
+                  class="ctx-dot dep"
+                  style="width: 40px; height: 40px; font-size: 14px"
+                >
+                  MS
+                </div>
+                <div style="flex: 1">
+                  <div class="text-sm font-bold text-dark">Maria Luckesi</div>
+                  <div class="text-xs text-gray">
+                    Filha · 8 anos · CPF: 987.654.321-00
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                    align-items: flex-end;
+                  "
+                >
+                  <div class="text-xs text-blue font-semibold">Ver dados</div>
+                  <div class="badge purple text-xs">Dependente</div>
+                </div>
+              </div>
+              <div
+                class="dep-card active"
+                style="background: #fff8e1; border-color: #ffe082"
+              >
+                <div
+                  class="ctx-dot"
+                  style="
+                    width: 40px;
+                    height: 40px;
+                    font-size: 14px;
+                    background: #bf360c;
+                    color: #fff;
+                  "
+                >
+                  JL
+                </div>
+                <div style="flex: 1">
+                  <div class="text-sm font-bold text-dark">José Luckesi</div>
+                  <div class="text-xs text-gray">
+                    Pai · 64 anos · CPF: 111.222.333-44
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    gap: 4px;
+                    align-items: flex-end;
+                  "
+                >
+                  <div class="text-xs text-blue font-semibold">Ver dados</div>
+                  <div class="badge orange text-xs">Dependente</div>
+                </div>
+              </div>
+              <div
+                class="dep-card add"
+                style="cursor: pointer; justify-content: center"
+              >
+                <div style="font-size: 18px">＋</div>
+                <div class="text-sm text-blue font-semibold">
+                  Adicionar Dependente
+                </div>
+              </div>
+
+              <div class="section-head">CONFIGURAÇÕES</div>
+              <div class="list-item">
+                <div
+                  class="list-icon"
+                  style="background: #e3f2fd; font-size: 20px"
+                >
+                  🔒
+                </div>
+                <div class="li-info">
+                  <div class="li-title">Alterar Senha</div>
+                </div>
+                <div class="li-arrow">›</div>
+              </div>
+              <div class="list-item">
+                <div
+                  class="list-icon"
+                  style="background: #fff3e0; font-size: 20px"
+                >
+                  🔔
+                </div>
+                <div class="li-info">
+                  <div class="li-title">Notificações</div>
+                  <div class="li-sub">
+                    Lembretes de medicamentos e consultas
+                  </div>
+                </div>
+                <div class="li-arrow">›</div>
+              </div>
+              <div class="list-item">
+                <div
+                  class="list-icon"
+                  style="background: #e8f5e9; font-size: 20px"
+                >
+                  📋
+                </div>
+                <div class="li-info">
+                  <div class="li-title">Exportar Prontuário</div>
+                  <div class="li-sub">Gerar PDF com todos os dados</div>
+                </div>
+                <div class="li-arrow">›</div>
+              </div>
+              <div
+                class="list-item"
+                style="border-top: 1px solid #e8eef5; margin-top: 8px"
+              >
+                <div
+                  class="list-icon"
+                  style="background: #ffebe8; font-size: 20px"
+                >
+                  🚪
+                </div>
+                <div class="li-info">
+                  <div class="li-title" style="color: #c62828">
+                    Sair da conta
+                  </div>
+                </div>
+              </div>
+              <div style="height: 10px"></div>
+            </div>
+            <div class="bottom-nav" style="position: relative">
+              <div class="nav-item">
+                <div class="nav-icon">🗓️</div>
+                <div class="nav-label">Consultas</div>
+              </div>
+              <div class="nav-item">
+                <div class="nav-icon">💊</div>
+                <div class="nav-label">Medicamentos</div>
+              </div>
+              <div class="nav-item">
+                <div class="nav-icon">🧪</div>
+                <div class="nav-label">Exames</div>
+              </div>
+              <div class="nav-item active">
+                <div class="nav-icon">👤</div>
+                <div class="nav-label">Conta</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">14 · Conta</div>
+      </div>
+
+      <!-- SCREEN 14 · CADASTRAR DEPENDENTE -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar blue">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header blue">
+            <div class="back-btn">
+              <span class="back-arrow text-white">←</span>
+            </div>
+            <div class="header-title light">Novo Dependente</div>
+            <div style="width: 60px"></div>
+          </div>
+          <div class="screen-bg" style="background: #f8fafd">
+            <div class="scroll" style="padding: 16px 20px; overflow: hidden">
+              <div class="info-box" style="margin: 0 0 16px">
+                <p>
+                  👨‍👩‍👧 O dependente <strong>não terá login próprio</strong>. Os
+                  dados ficam vinculados à sua conta e você alterna entre perfis
+                  dentro do app.
+                </p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Nome completo *</label>
+                <input
+                  class="form-input focused"
+                  value="Maria Luckesi"
+                  readonly
+                />
+              </div>
+              <div style="display: flex; gap: 10px">
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Data de nascimento *</label>
+                  <input class="form-input" value="12/06/2017" readonly />
+                </div>
+                <div class="form-group" style="flex: 1">
+                  <label class="form-label">Sexo *</label>
+                  <input class="form-input" value="Feminino" readonly />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">CPF</label>
+                <input class="form-input" value="987.654.321-00" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Parentesco *</label>
+                <input class="form-input" value="Filha" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tipo sanguíneo</label>
+                <input class="form-input" value="A+" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Peso (kg)</label>
+                <input class="form-input" value="28 kg" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Altura (cm)</label>
+                <input class="form-input" value="128 cm" readonly />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Alergias conhecidas</label>
+                <textarea class="form-textarea" style="height: 60px" readonly>
+Alergia a Dipirona</textarea
+                >
+              </div>
+              <div class="form-group">
+                <label class="form-label">Observações de saúde</label>
+                <textarea class="form-textarea" style="height: 60px" readonly>
+Acompanhamento pediátrico em andamento.</textarea
+                >
+              </div>
+              <button class="btn primary" style="margin-top: 6px">
+                Cadastrar Dependente
+              </button>
+              <button
+                class="btn ghost"
+                style="
+                  margin-top: 6px;
+                  text-align: center;
+                  display: block;
+                  width: 100%;
+                "
+              >
+                Cancelar
+              </button>
+              <div style="height: 8px"></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">15 · Cadastrar Dependente</div>
+      </div>
+
+      <!-- SCREEN 15 · CONSULTAS (VISTA DO DEPENDENTE) -->
+      <div class="screen-wrap">
+        <div class="phone">
+          <div class="status-bar" style="background: #4a148c">
+            <span class="s-time light">9:41</span>
+            <div class="s-icons">
+              <span style="font-size: 13px; color: #fff">📶 🔋</span>
+            </div>
+          </div>
+          <div class="app-header" style="background: #7b1fa2">
+            <div class="header-title light">Consultas</div>
+            <div
+              class="hdr-action"
+              style="background: rgba(255, 255, 255, 0.18)"
+            >
+              🔔
+            </div>
+          </div>
+          <!-- CONTEXT SWITCHER — DEPENDENTE ATIVO -->
+          <div class="ctx-bar dep">
+            <div class="ctx-dot dep">MS</div>
+            <div class="ctx-info">
+              <div class="ctx-name" style="color: #4a148c">Maria Luckesi</div>
+              <div class="ctx-role">👧 Filha · 8 anos</div>
+            </div>
+            <div class="ctx-btn dep">Trocar ▾</div>
+          </div>
+          <div
+            style="
+              background: #f5ebf9;
+              padding: 8px 20px;
+              border-bottom: 1px solid #d9b8e8;
+              flex-shrink: 0;
+              font-size: 11px;
+              color: #7b1fa2;
+              font-weight: 600;
+              display: flex;
+              align-items: center;
+              gap: 6px;
+            "
+          >
+            <span>👁️</span>
+            <span
+              >Você está vendo dados de: <strong>Maria Luckesi</strong></span
+            >
+            <span
+              style="
+                margin-left: auto;
+                cursor: pointer;
+                color: #7b1fa2;
+                text-decoration: underline;
+              "
+              >Voltar para mim</span
+            >
+          </div>
+          <div class="tabs" style="border-bottom: 1.5px solid #e1bee7">
+            <div
+              class="tab active"
+              style="color: #7b1fa2; border-bottom-color: #7b1fa2"
+            >
+              Agendadas (1)
+            </div>
+            <div class="tab">Realizadas (3)</div>
+          </div>
+          <div class="screen-bg" style="background: #fcf4ff">
+            <div class="scroll pad-top">
+              <div class="card" style="border-left: 3px solid #7b1fa2">
+                <div class="card-header">
+                  <div class="card-icon purple">👶</div>
+                  <div style="flex: 1">
+                    <div class="flex-between">
+                      <div class="card-title">Dr.ª Renata Borges</div>
+                      <div class="badge purple">Agendada</div>
+                    </div>
+                    <div class="card-sub">Pediatria</div>
+                  </div>
+                </div>
+                <div class="divider"></div>
+                <div style="display: flex; gap: 16px; margin-top: 10px">
+                  <div class="flex-center gap-4">
+                    <span>📅</span
+                    ><span class="text-sm text-gray">28 Mar 2026</span>
+                  </div>
+                  <div class="flex-center gap-4">
+                    <span>🕐</span><span class="text-sm text-gray">10:00</span>
+                  </div>
+                </div>
+                <div class="flex-center gap-4 mt-4">
+                  <span>📍</span
+                  ><span class="text-sm text-gray"
+                    >Clínica Infantil – Santo André</span
+                  >
+                </div>
+                <div
+                  style="
+                    background: #f5ebf9;
+                    border-radius: 10px;
+                    padding: 8px 12px;
+                    margin-top: 10px;
+                  "
+                >
+                  <span class="text-xs font-semibold text-purple"
+                    >Consulta de rotina anual</span
+                  >
+                </div>
+                <div class="card-footer mt-8">
+                  <span class="text-xs text-gray">Unimed</span>
+                  <span class="text-sm font-semibold" style="color: #7b1fa2"
+                    >Ver detalhes →</span
+                  >
+                </div>
+              </div>
+
+              <div
+                style="
+                  margin: 0 16px;
+                  background: #f5ebf9;
+                  border-radius: 14px;
+                  padding: 14px;
+                  border: 1px solid #d9b8e8;
+                "
+              >
+                <div
+                  class="text-xs font-bold"
+                  style="
+                    color: #7b1fa2;
+                    letter-spacing: 0.5px;
+                    margin-bottom: 8px;
+                  "
+                >
+                  📋 HISTÓRICO RESUMIDO — MARIA
+                </div>
+                <div
+                  class="detail-section"
+                  style="margin: 0; border-radius: 12px; padding: 0"
+                >
+                  <div class="d-row">
+                    <div class="d-label">🩸 Tipo Sanguíneo</div>
+                    <div class="d-value">A+</div>
+                  </div>
+                  <div class="d-row">
+                    <div class="d-label">⚠️ Alergias</div>
+                    <div class="d-value red">Dipirona</div>
+                  </div>
+                  <div class="d-row">
+                    <div class="d-label">💊 Medicamentos</div>
+                    <div class="d-value">1 em uso</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              class="fab"
+              style="
+                background: #7b1fa2;
+                box-shadow: 0 6px 20px rgba(123, 31, 162, 0.45);
+              "
+            >
+              ＋
+            </div>
+          </div>
+          <div class="bottom-nav" style="border-top: 1.5px solid #e1bee7">
+            <div class="nav-item active" style="color: #7b1fa2">
+              <div class="nav-icon" style="color: #7b1fa2">🗓️</div>
+              <div class="nav-label" style="color: #7b1fa2; font-weight: 700">
+                Consultas
+              </div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">💊</div>
+              <div class="nav-label">Medicamentos</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">🧪</div>
+              <div class="nav-label">Exames</div>
+            </div>
+            <div class="nav-item">
+              <div class="nav-icon">👤</div>
+              <div class="nav-label">Conta</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-name">16 · Consultas — Vista Dependente (Maria)</div>
+      </div>
+    </div>
+
+    <div style="height: 64px"></div>
+  </body>
+</html>
