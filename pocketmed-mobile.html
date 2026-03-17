@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -473,8 +473,52 @@
         cursor: pointer;
       }
       .nav-icon {
-        font-size: 22px;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         line-height: 1;
+        font-size: 0;
+        position: relative;
+      }
+      .nav-icon::before {
+        content: "";
+        width: 19px;
+        height: 11px;
+        border: 2.5px solid currentColor;
+        border-radius: 999px;
+        transform: rotate(-35deg);
+      }
+      .nav-icon::after {
+        content: "";
+        position: absolute;
+        width: 2.5px;
+        height: 12px;
+        border-radius: 2px;
+        background: currentColor;
+        transform: rotate(-35deg);
+      }
+      .bottom-nav .nav-item:nth-child(1) .nav-icon::before {
+        width: 21px;
+      }
+      .bottom-nav .nav-item:nth-child(2) .nav-icon::before {
+        transform: rotate(-25deg);
+      }
+      .bottom-nav .nav-item:nth-child(2) .nav-icon::after {
+        transform: rotate(-25deg);
+      }
+      .bottom-nav .nav-item:nth-child(3) .nav-icon::before {
+        transform: rotate(-45deg);
+      }
+      .bottom-nav .nav-item:nth-child(3) .nav-icon::after {
+        transform: rotate(-45deg);
+      }
+      .bottom-nav .nav-item:nth-child(4) .nav-icon::before {
+        transform: rotate(-10deg);
+      }
+      .bottom-nav .nav-item:nth-child(4) .nav-icon::after {
+        transform: rotate(-10deg);
       }
       .nav-label {
         font-size: 10px;
@@ -490,6 +534,19 @@
       }
       .nav-item .nav-icon {
         color: #aab4be;
+      }
+
+      .card-icon,
+      .list-icon,
+      .hdr-action,
+      .fab,
+      .login-logo-icon,
+      .back-arrow,
+      .li-arrow {
+        display: none !important;
+      }
+      .card-header {
+        gap: 0;
       }
 
       /* ── LIST ITEM ── */
@@ -987,6 +1044,22 @@
         cursor: pointer;
       }
     </style>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const emojiRegex = /[\u2600-\u27BF\u{1F300}-\u{1FAFF}\uFE0F]/gu;
+        const walker = document.createTreeWalker(
+          document.body,
+          NodeFilter.SHOW_TEXT,
+        );
+        let textNode;
+
+        while ((textNode = walker.nextNode())) {
+          const parentTag = textNode.parentElement?.tagName;
+          if (parentTag === "SCRIPT" || parentTag === "STYLE") continue;
+          textNode.nodeValue = textNode.nodeValue.replace(emojiRegex, "");
+        }
+      });
+    </script>
   </head>
   <body>
     <div class="canvas-title">🩺 PocketMed — Prontuário do Paciente</div>
